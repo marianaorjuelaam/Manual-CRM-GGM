@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual CRM — Gimnasio Grandes Maravillas</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8f9fa; color: #2c3e50; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a6b3a 0%, #2d8f52 50%, #1a6b3a 100%);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 40px;
+    border-bottom: 3px solid rgba(255,255,255,0.2);
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .header-logo img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+  }
+  .header-title h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .header-title p {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .header-lema {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .header-banner {
+    background: rgba(0,0,0,0.15);
+    padding: 14px 40px;
+    display: flex;
+    gap: 40px;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .header-banner span { display: flex; align-items: center; gap: 6px; }
+
+  /* DOTS DECORATION */
+  .dots {
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 100%;
+    opacity: 0.05;
+    background-image: radial-gradient(circle, white 2px, transparent 2px);
+    background-size: 20px 20px;
+  }
+
+  /* NAV */
+  .nav {
+    background: white;
+    border-bottom: 3px solid #e8e8e8;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav a {
+    padding: 16px 20px;
+    text-decoration: none;
+    color: #555;
+    font-size: 13px;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav a:hover { color: #1a6b3a; border-bottom-color: #1a6b3a; }
+
+  /* MAIN */
+  .main { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 48px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #e8e8e8;
+  }
+  .section-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-admin { background: #e8f5e9; color: #1a6b3a; }
+  .icon-administradora { background: #fff3e0; color: #e65100; }
+  .icon-legend { background: #f3e5f5; color: #7b1fa2; }
+  .icon-tabs { background: #e3f2fd; color: #1565c0; }
+  .icon-dict { background: #fce4ec; color: #c2185b; }
+  .icon-arch { background: #e8eaf6; color: #3949ab; }
+
+  .section-title h2 { font-size: 20px; font-weight: 700; color: #1a252f; }
+  .section-title p { font-size: 13px; color: #777; margin-top: 2px; }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e8e8e8;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    padding: 14px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-header.green { background: #e8f5e9; color: #1b5e20; border-bottom: 1px solid #c8e6c9; }
+  .card-header.orange { background: #fff3e0; color: #bf360c; border-bottom: 1px solid #ffe0b2; }
+  .card-header.blue { background: #e3f2fd; color: #0d47a1; border-bottom: 1px solid #bbdefb; }
+  .card-header.purple { background: #f3e5f5; color: #4a148c; border-bottom: 1px solid #e1bee7; }
+  .card-header.red { background: #ffebee; color: #b71c1c; border-bottom: 1px solid #ffcdd2; }
+  .card-body { padding: 16px 20px; }
+
+  /* STEPS */
+  .steps { list-style: none; }
+  .steps li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 14px;
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    width: 24px; height: 24px;
+    background: #1a6b3a;
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #1a6b3a;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+  tr:last-child td { border-bottom: none; }
+
+  /* COLOR LEGEND */
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e8e8e8;
+    font-size: 13px;
+  }
+  .color-dot {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  .legend-text strong { display: block; font-size: 13px; font-weight: 600; color: #1a252f; }
+  .legend-text span { font-size: 12px; color: #666; }
+
+  /* ACTIVATORS */
+  .activator-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .activator-card {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .activator-icon { font-size: 28px; margin-bottom: 8px; }
+  .activator-name { font-size: 12px; font-weight: 700; color: #1a6b3a; margin-bottom: 4px; }
+  .activator-freq { font-size: 11px; color: #888; }
+  .activator-type {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #1b5e20;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* TABS */
+  .tab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .tab-card {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .tab-header {
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-body { padding: 12px 16px; font-size: 13px; color: #555; line-height: 1.5; }
+  .tab-editor { font-size: 11px; font-weight: 600; margin-top: 8px; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-auto { background: #e3f2fd; color: #0d47a1; }
+  .badge-manual { background: #fff3e0; color: #bf360c; }
+  .badge-auto2 { background: #e8f5e9; color: #1b5e20; }
+
+  /* FLOW */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .flow-step {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    min-width: 120px;
+  }
+  .flow-arrow {
+    font-size: 20px;
+    color: #1a6b3a;
+    padding: 0 8px;
+    font-weight: 700;
+  }
+
+  /* ALERT */
+  .alert {
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-info { background: #e3f2fd; border-left: 4px solid #1565c0; color: #0d47a1; }
+  .alert-warning { background: #fff8e1; border-left: 4px solid #f9a825; color: #795548; }
+  .alert-success { background: #e8f5e9; border-left: 4px solid #1a6b3a; color: #1b5e20; }
+
+  /* FOOTER */
+  .footer {
+    background: #1a6b3a;
+    color: white;
+    text-align: center;
+    padding: 24px 40px;
+    margin-top: 60px;
+  }
+  .footer p { font-size: 13px; opacity: 0.8; margin: 4px 0; }
+  .footer strong { opacity: 1; font-size: 15px; }
+
+  /* PRINT */
+  @media print {
+    .nav { display: none; }
+    .section { page-break-inside: avoid; }
+  }
+
+  /* RESPONSIVE — TABLET */
+  @media (max-width: 768px) {
+    .header-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+    }
+    .header-lema { align-self: flex-start; }
+    .header-banner {
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 20px;
+      font-size: 12px;
+    }
+    .nav { overflow-x: auto; padding: 0 16px; }
+    .nav a { padding: 14px 12px; font-size: 12px; }
+    .main { padding: 24px 16px; }
+    .header-title h1 { font-size: 20px; }
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); padding: 4px 0; }
+    .flow-step { min-width: unset; width: 100%; }
+    .activator-grid { grid-template-columns: repeat(2, 1fr); }
+    .tab-grid { grid-template-columns: 1fr; }
+    .legend-grid { grid-template-columns: 1fr; }
+  }
+
+  /* RESPONSIVE — MÓVIL */
+  @media (max-width: 480px) {
+    .header-logo img { width: 64px; height: 64px; }
+    .header-title h1 { font-size: 16px; }
+    .header-title p { font-size: 12px; }
+    .header-banner { display: none; }
+    .nav a { padding: 12px 10px; font-size: 11px; }
+    .section-title h2 { font-size: 17px; }
+    .activator-grid { grid-template-columns: 1fr 1fr; }
+    table { font-size: 12px; }
+    th, td { padding: 8px 10px; }
+    .card-header { font-size: 13px; }
+    .steps li { font-size: 13px; }
+    .alert { font-size: 12px; }
+    .badge { font-size: 10px; padding: 2px 6px; }
+    .footer { padding: 20px 16px; }
+    .footer p { font-size: 12px; }
+    .flow-step { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="dots"></div>
+  <div class="header-top">
+    <div class="header-logo">
+      <img src="https://grandesmaravillas.edu.co/img/logo.png" alt="Logo Gimnasio Grandes Maravillas" onerror="this.style.display='none'">
+      <div class="header-title">
+        <h1>Manual CRM — Agenda de Visitas</h1>
+        <p>Gimnasio Grandes Maravillas · Modelia &amp; Normandía</p>
+      </div>
+    </div>
+    <div class="header-lema">Lidero · Creo · Transformo</div>
+  </div>
+  <div class="header-banner">
+    <span>📋 Administradores y Administradoraes</span>
+    <span>🗓️ Sistema CRM Google Sheets</span>
+    <span>📧 Automatización Gmail</span>
+    <span>📊 Dashboard en tiempo real</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#arquitectura">Arquitectura</a>
+  <a href="#admin">Manual Admin</a>
+  <a href="#administradora">Manual Administradora</a>
+  <a href="#pestanas">Pestañas</a>
+  <a href="#leyenda">Leyenda de colores</a>
+  <a href="#activadores">Activadores</a>
+  <a href="#diccionario">Diccionario</a>
+</nav>
+
+<div class="main">
+
+  <!-- ARQUITECTURA -->
+  <div class="section" id="arquitectura">
+    <div class="section-title">
+      <div class="section-icon icon-arch">🏗️</div>
+      <div>
+        <h2>Arquitectura del sistema</h2>
+        <p>Cómo funcionan todas las piezas juntas</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header green">⚙️ Flujo automático de datos</div>
+      <div class="card-body">
+        <div class="flow">
+          <div class="flow-step">📧 Padre reserva<br><small>Google Calendar</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">📬 Correo llega<br><small>Gmail</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">🤖 Script detecta<br><small>cada 15 min</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">📋 Registro creado<br><small>Base de datos</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">📊 Dashboard<br><small>actualizado</small></div>
+        </div>
+
+        <div class="alert alert-success">
+          ✅ Todo el proceso de ingreso de datos es automático. El equipo solo interviene para la gestión de visitas: llamar, registrar seguimientos y actualizar estados.
+        </div>
+
+        <table>
+          <tr>
+            <th>Herramienta</th>
+            <th>Función</th>
+            <th>¿Requiere acción manual?</th>
+          </tr>
+          <tr><td><strong>Google Calendar</strong></td><td>Recibe las reservas de visita</td><td>No</td></tr>
+          <tr><td><strong>Gmail</strong></td><td>Recibe notificaciones de reserva</td><td>No</td></tr>
+          <tr><td><strong>Apps Script</strong></td><td>Lee correos y extrae datos cada 15 min</td><td>No</td></tr>
+          <tr><td><strong>Google Sheets</strong></td><td>Base de datos, seguimientos, dashboard</td><td>Sí — gestión de visitas</td></tr>
+          <tr><td><strong>Gmail (salida)</strong></td><td>Resumen diario a las 7AM</td><td>Solo leer</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUAL ADMIN -->
+  <div class="section" id="admin">
+    <div class="section-title">
+      <div class="section-icon icon-admin">👩‍💼</div>
+      <div>
+        <h2>Manual del Administrador</h2>
+        <p>Guía completa para quienes gestionan el sistema</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header green">📁 Acceso al sistema</div>
+      <div class="card-body">
+        <table>
+          <tr>
+            <th>Dato</th>
+            <th>Valor</th>
+          </tr>
+          <tr><td>Nombre del archivo</td><td><strong>CRM – Agenda de Visitas Gimnasio Grandes Maravillas</strong></td></tr>
+          <tr><td>Ubicación</td><td>Google Drive — cuenta del jardín</td></tr>
+          <tr><td>Acceso</td><td>Solo personas con correo autorizado (no es público)</td></tr>
+          <tr><td>Roles</td><td>Administrador (editor completo) · Administradora (editor parcial) · Directivo (solo lectura)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header green">📅 Tareas periódicas</div>
+      <div class="card-body">
+        <table>
+          <tr>
+            <th>Frecuencia</th>
+            <th>Tarea</th>
+            <th>Dónde</th>
+          </tr>
+          <tr><td>Diario 7AM</td><td>Revisar correo resumen del CRM</td><td>Gmail</td></tr>
+          <tr><td>Diario</td><td>Verificar registros urgentes</td><td>Dashboard → KPI "Urgentes"</td></tr>
+          <tr><td>Semanal</td><td>Revisar seguimientos vencidos</td><td>Dashboard → KPI "Seguimientos vencidos"</td></tr>
+          <tr><td>Mensual</td><td>Verificar backup en Drive</td><td>Google Drive → buscar "BACKUP"</td></tr>
+          <tr><td>Cuando sea necesario</td><td>Agregar responsables o sedes</td><td>Pestaña Configuración y Listas</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header orange">➕ Cómo agregar un nuevo responsable</div>
+      <div class="card-body">
+        <ol class="steps">
+          <li><span class="step-num">1</span>Ve a la pestaña <strong>Configuración</strong></li>
+          <li><span class="step-num">2</span>En la columna A escribe <code>Correo 3</code> (o el número siguiente disponible)</li>
+          <li><span class="step-num">3</span>En la columna B escribe el correo de la persona</li>
+          <li><span class="step-num">4</span>El resumen diario llegará automáticamente a ese correo desde la próxima ejecución</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header orange">🏢 Cómo agregar una nueva sede</div>
+      <div class="card-body">
+        <ol class="steps">
+          <li><span class="step-num">1</span>Ve a la pestaña <strong>Listas</strong></li>
+          <li><span class="step-num">2</span>En la columna C (Sede) agrega el nombre de la nueva sede al final de la lista</li>
+          <li><span class="step-num">3</span>La validación de datos en <strong>Base de datos</strong> se actualiza automáticamente</li>
+          <li><span class="step-num">4</span>En la pestaña <strong>Datos dashboard</strong> agrega una nueva fila con la fórmula COUNTIFS para la nueva sede</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header orange">📝 Cómo modificar los estados</div>
+      <div class="card-body">
+        <div class="alert alert-warning">
+          ⚠️ Modificar estados puede afectar el formato condicional y las fórmulas del Dashboard. Hazlo con cuidado.
+        </div>
+        <ol class="steps">
+          <li><span class="step-num">1</span>Ve a <strong>Listas</strong> → columna A → agrega o edita el estado</li>
+          <li><span class="step-num">2</span>Ve a <strong>Dashboard</strong> → <strong>Datos dashboard</strong> → agrega la fórmula COUNTIFS para el nuevo estado</li>
+          <li><span class="step-num">3</span>Ve a <strong>Base de datos</strong> → <code>Formato</code> → <code>Formato condicional</code> → agrega la regla de color para el nuevo estado</li>
+          <li><span class="step-num">4</span>Si el estado genera alertas de prioridad, actualiza la función <code>actualizarPrioridades</code> en Apps Script</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header red">🔄 Cómo restaurar una copia de seguridad</div>
+      <div class="card-body">
+        <ol class="steps">
+          <li><span class="step-num">1</span>Ve a Google Drive → busca el archivo <code>BACKUP YYYY-MM-DD — CRM Gimnasio Grandes Maravillas</code></li>
+          <li><span class="step-num">2</span>Ábrelo y verifica que los datos estén completos</li>
+          <li><span class="step-num">3</span>Si necesitas restaurar: abre la pestaña <strong>Base de datos</strong> del backup</li>
+          <li><span class="step-num">4</span>Selecciona todos los datos (Ctrl+A) → cópialos (Ctrl+C)</li>
+          <li><span class="step-num">5</span>Ve al archivo principal → pestaña Base de datos → pega desde la fila 2 (no sobreescribas los encabezados)</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header red">🐞 Cómo revisar errores del script</div>
+      <div class="card-body">
+        <ol class="steps">
+          <li><span class="step-num">1</span>Ve a <strong>Extensiones</strong> → <strong>Apps Script</strong></li>
+          <li><span class="step-num">2</span>Haz clic en el ícono de reloj ⏱️ en el menú izquierdo → <strong>Activadores</strong></li>
+          <li><span class="step-num">3</span>Haz clic en los tres puntos ⋮ del activador → <strong>Ver ejecuciones</strong></li>
+          <li><span class="step-num">4</span>Los errores también aparecen automáticamente en la pestaña <strong>Historial</strong> con tipo "Error"</li>
+          <li><span class="step-num">5</span>Si el script falla repetidamente, llegarán correos automáticos de Apps Script a la cuenta del administrador</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUAL ASESOR -->
+  <div class="section" id="administradora">
+    <div class="section-title">
+      <div class="section-icon icon-administradora">📞</div>
+      <div>
+        <h2>Manual del Administradora</h2>
+        <p>Guía rápida para el equipo</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header orange">🌅 Flujo de trabajo diario</div>
+      <div class="card-body">
+        <div class="flow">
+          <div class="flow-step">🌅 7AM<br><small>Revisar resumen por correo</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">📋 Filtrar<br><small>Nuevo / Pendiente</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">📞 Contactar<br><small>Por prioridad</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">✍️ Registrar<br><small>En Seguimientos</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">🔄 Actualizar<br><small>Estado</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header orange">✍️ Cómo registrar un seguimiento</div>
+      <div class="card-body">
+        <div class="alert alert-info">
+          📌 Nunca registres seguimientos directamente en <strong>Base de datos</strong>. Siempre usa la pestaña <strong>Seguimientos</strong> — el sistema actualiza la base automáticamente.
+        </div>
+        <ol class="steps">
+          <li><span class="step-num">1</span>Ve a la pestaña <strong>Seguimientos</strong></li>
+          <li><span class="step-num">2</span>En la columna <strong>B</strong> escribe el ID del registro (ej: <code>GGM-0001</code>). Lo encuentras en la columna A de Base de datos.</li>
+          <li><span class="step-num">3</span>En la columna <strong>D</strong> escribe tu nombre</li>
+          <li><span class="step-num">4</span>En la columna <strong>E</strong> selecciona el medio de contacto del menú</li>
+          <li><span class="step-num">5</span>En la columna <strong>F</strong> selecciona el resultado del menú</li>
+          <li><span class="step-num">6</span>En la columna <strong>G</strong> escribe la fecha del próximo seguimiento</li>
+          <li><span class="step-num">7</span>En la columna <strong>H</strong> escribe un comentario libre</li>
+          <li><span class="step-num">8</span>Presiona <strong>Tab</strong> o haz clic en otra celda — el sistema se actualiza solo en segundos</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header orange">🔄 Cómo cambiar el estado de un registro</div>
+      <div class="card-body">
+        <ol class="steps">
+          <li><span class="step-num">1</span>Ve a la pestaña <strong>Base de datos</strong></li>
+          <li><span class="step-num">2</span>Usa los filtros (▼) para buscar la familia por nombre o filtra por estado</li>
+          <li><span class="step-num">3</span>Haz clic en la celda de la columna <strong>N (Estado)</strong></li>
+          <li><span class="step-num">4</span>Selecciona el nuevo estado del menú desplegable</li>
+          <li><span class="step-num">5</span>El color de la fila cambia automáticamente</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header orange">📌 Estados disponibles y su significado</div>
+      <div class="card-body">
+        <table>
+          <tr>
+            <th>Estado</th>
+            <th>Cuándo usarlo</th>
+          </tr>
+          <tr><td><strong>Nuevo</strong></td><td>Acaba de llegar la reserva, aún no se ha contactado</td></tr>
+          <tr><td><strong>Pendiente de llamar</strong></td><td>Se identificó pero falta hacer el primer contacto</td></tr>
+          <tr><td><strong>No contestó</strong></td><td>Se intentó llamar pero no respondió</td></tr>
+          <tr><td><strong>Contactado</strong></td><td>Se logró hablar con la familia</td></tr>
+          <tr><td><strong>Visita confirmada</strong></td><td>La familia confirmó que asistirá a la visita</td></tr>
+          <tr><td><strong>Reprogramó</strong></td><td>Solicitó cambiar la fecha de la visita</td></tr>
+          <tr><td><strong>Asistió</strong></td><td>La familia realizó la visita al jardín</td></tr>
+          <tr><td><strong>No asistió</strong></td><td>Tenía visita agendada pero no se presentó</td></tr>
+          <tr><td><strong>En proceso de matrícula</strong></td><td>Está diligenciando documentos para matricularse</td></tr>
+          <tr><td><strong>Matriculado</strong></td><td>El proceso de matrícula se completó exitosamente</td></tr>
+          <tr><td><strong>No interesado</strong></td><td>Descartó el jardín — no requiere más seguimiento</td></tr>
+          <tr><td><strong>Registro duplicado</strong></td><td>La misma familia ya tenía un registro anterior</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESTAÑAS -->
+  <div class="section" id="pestanas">
+    <div class="section-title">
+      <div class="section-icon icon-tabs">📑</div>
+      <div>
+        <h2>Descripción de pestañas</h2>
+        <p>Para qué sirve cada hoja del archivo</p>
+      </div>
+    </div>
+
+    <div class="tab-grid">
+      <div class="tab-card">
+        <div class="tab-header" style="background:#e8f5e9; color:#1b5e20;">📋 Base de datos</div>
+        <div class="tab-body">
+          Registro central de todas las familias. Cada fila es una reserva de visita. El script escribe aquí automáticamente y el equipo la actualiza con estados y observaciones.
+          <div class="tab-editor"><span class="badge badge-auto">🤖 Script</span> <span class="badge badge-manual">✍️ Administradoraes</span></div>
+        </div>
+      </div>
+      <div class="tab-card">
+        <div class="tab-header" style="background:#fff3e0; color:#bf360c;">📞 Seguimientos</div>
+        <div class="tab-body">
+          Historial de contactos. Cada llamada o mensaje queda en una fila separada. Al registrar aquí, la Base de datos se actualiza automáticamente.
+          <div class="tab-editor"><span class="badge badge-manual">✍️ Administradoraes</span></div>
+        </div>
+      </div>
+      <div class="tab-card">
+        <div class="tab-header" style="background:#e3f2fd; color:#0d47a1;">📊 Dashboard</div>
+        <div class="tab-body">
+          Panel de control con KPIs, gráficos y resúmenes. Se alimenta automáticamente de la Base de datos. Nadie escribe aquí manualmente.
+          <div class="tab-editor"><span class="badge badge-auto2">👁️ Solo lectura</span></div>
+        </div>
+      </div>
+      <div class="tab-card">
+        <div class="tab-header" style="background:#e3f2fd; color:#0d47a1;">📊 Datos dashboard</div>
+        <div class="tab-body">
+          Tablas auxiliares que alimentan los gráficos del Dashboard. No se debe modificar manualmente.
+          <div class="tab-editor"><span class="badge badge-auto">🤖 Fórmulas</span></div>
+        </div>
+      </div>
+      <div class="tab-card">
+        <div class="tab-header" style="background:#f3e5f5; color:#4a148c;">⚙️ Configuración</div>
+        <div class="tab-body">
+          Parámetros del sistema: correos de responsables, nombre del jardín, hora del resumen diario. Solo el administrador la modifica.
+          <div class="tab-editor"><span class="badge badge-manual">🔐 Solo admin</span></div>
+        </div>
+      </div>
+      <div class="tab-card">
+        <div class="tab-header" style="background:#fce4ec; color:#c2185b;">📝 Historial</div>
+        <div class="tab-body">
+          Auditoría automática. Registra creaciones, cambios de estado, duplicados y errores del script. No se modifica manualmente.
+          <div class="tab-editor"><span class="badge badge-auto">🤖 Script</span></div>
+        </div>
+      </div>
+      <div class="tab-card">
+        <div class="tab-header" style="background:#e8eaf6; color:#3949ab;">🗂️ Listas</div>
+        <div class="tab-body">
+          Valores de todos los menús desplegables: estados, prioridades, sedes, medios de contacto, etc. Solo el administrador la modifica.
+          <div class="tab-editor"><span class="badge badge-manual">🔐 Solo admin</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEYENDA DE COLORES -->
+  <div class="section" id="leyenda">
+    <div class="section-title">
+      <div class="section-icon icon-legend">🎨</div>
+      <div>
+        <h2>Leyenda de colores</h2>
+        <p>Qué significa cada color en la Base de datos</p>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      💡 Los colores se aplican automáticamente según el estado y la urgencia. El equipo no necesita cambiarlos manualmente.
+    </div>
+
+    <div class="legend-grid">
+      <div class="legend-item">
+        <div class="color-dot" style="background:#E53935;"></div>
+        <div class="legend-text">
+          <strong>Rojo intenso</strong>
+          <span>Registro "Nuevo" sin atender más de 24 horas. Contacto urgente.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#E65100;"></div>
+        <div class="legend-text">
+          <strong>Naranja oscuro</strong>
+          <span>Seguimiento vencido — la fecha de próximo contacto ya pasó.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#FFF176; border:1px solid #ccc;"></div>
+        <div class="legend-text">
+          <strong>Amarillo</strong>
+          <span>Nuevo — recién registrado, pendiente de primer contacto.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#FFB74D;"></div>
+        <div class="legend-text">
+          <strong>Naranja</strong>
+          <span>Pendiente de llamar.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#FFE0B2;"></div>
+        <div class="legend-text">
+          <strong>Naranja claro</strong>
+          <span>No contestó — se intentó contactar sin éxito.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#B3E5FC;"></div>
+        <div class="legend-text">
+          <strong>Azul claro</strong>
+          <span>Contactado — se estableció comunicación con la familia.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#1565C0;"></div>
+        <div class="legend-text">
+          <strong>Azul oscuro</strong>
+          <span>Visita confirmada — la familia confirmó su asistencia.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#90A4AE;"></div>
+        <div class="legend-text">
+          <strong>Azul grisáceo</strong>
+          <span>Reprogramó — solicitó cambio de fecha de visita.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#7B1FA2;"></div>
+        <div class="legend-text">
+          <strong>Morado</strong>
+          <span>Asistió — realizó la visita al jardín.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#EF9A9A;"></div>
+        <div class="legend-text">
+          <strong>Rojo claro</strong>
+          <span>No asistió — tenía visita agendada pero no se presentó.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#C8E6C9;"></div>
+        <div class="legend-text">
+          <strong>Verde claro</strong>
+          <span>En proceso de matrícula.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#2E7D32;"></div>
+        <div class="legend-text">
+          <strong>Verde oscuro</strong>
+          <span>Matriculado — proceso completado exitosamente.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#B0BEC5;"></div>
+        <div class="legend-text">
+          <strong>Gris</strong>
+          <span>No interesado — descartado del proceso.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#607D8B;"></div>
+        <div class="legend-text">
+          <strong>Gris oscuro</strong>
+          <span>Registro duplicado — ya existe en la base de datos.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#F9A825;"></div>
+        <div class="legend-text">
+          <strong>Amarillo dorado</strong>
+          <span>Visita programada para HOY.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#81D4FA;"></div>
+        <div class="legend-text">
+          <strong>Azul cielo</strong>
+          <span>Visita programada para mañana.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#FFCDD2;"></div>
+        <div class="legend-text">
+          <strong>Rosa claro</strong>
+          <span>Sin teléfono o sin correo registrado.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#CE93D8;"></div>
+        <div class="legend-text">
+          <strong>Lila</strong>
+          <span>Posible duplicado por correo electrónico.</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-dot" style="background:#AB47BC;"></div>
+        <div class="legend-text">
+          <strong>Lila oscuro</strong>
+          <span>Posible duplicado por número de teléfono.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVADORES -->
+  <div class="section" id="activadores">
+    <div class="section-title">
+      <div class="section-icon icon-admin">⏱️</div>
+      <div>
+        <h2>Activadores instalados</h2>
+        <p>Automatizaciones que corren en segundo plano</p>
+      </div>
+    </div>
+
+    <div class="activator-grid">
+      <div class="activator-card">
+        <div class="activator-icon">📬</div>
+        <div class="activator-name">procesarCorreosNuevos</div>
+        <div class="activator-freq">Cada 15 minutos</div>
+        <div class="activator-type">Tiempo</div>
+      </div>
+      <div class="activator-card">
+        <div class="activator-icon">✍️</div>
+        <div class="activator-name">onEditSeguimientos</div>
+        <div class="activator-freq">Al editar Seguimientos</div>
+        <div class="activator-type">Hoja de cálculo</div>
+      </div>
+      <div class="activator-card">
+        <div class="activator-icon">🚨</div>
+        <div class="activator-name">actualizarPrioridades</div>
+        <div class="activator-freq">Cada hora</div>
+        <div class="activator-type">Tiempo</div>
+      </div>
+      <div class="activator-card">
+        <div class="activator-icon">📧</div>
+        <div class="activator-name">enviarResumenDiario</div>
+        <div class="activator-freq">Diario a las 7AM</div>
+        <div class="activator-type">Tiempo</div>
+      </div>
+      <div class="activator-card">
+        <div class="activator-icon">💾</div>
+        <div class="activator-name">hacerCopiaSeguridad</div>
+        <div class="activator-freq">Lunes a las 6AM</div>
+        <div class="activator-type">Tiempo</div>
+      </div>
+    </div>
+
+    <div class="alert alert-warning" style="margin-top:16px;">
+      ⚠️ Los activadores corren automáticamente. No los elimines ni los dupliques. Si algo falla, revisa la pestaña <strong>Historial</strong> o las ejecuciones en Apps Script.
+    </div>
+  </div>
+
+  <!-- DICCIONARIO -->
+  <div class="section" id="diccionario">
+    <div class="section-title">
+      <div class="section-icon icon-dict">📖</div>
+      <div>
+        <h2>Diccionario de datos</h2>
+        <p>Descripción de cada columna en la Base de datos</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body" style="padding:0;">
+        <table>
+          <tr>
+            <th>Col</th>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Quién la llena</th>
+          </tr>
+          <tr><td>A</td><td>ID</td><td>Texto</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>B</td><td>Fecha de registro</td><td>Fecha y hora</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>C</td><td>Fecha de visita</td><td>Fecha</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>D</td><td>Hora de inicio</td><td>Hora</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>E</td><td>Hora de finalización</td><td>Hora</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>F</td><td>Nombre</td><td>Texto</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>G</td><td>Apellidos</td><td>Texto</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>H</td><td>Nombre completo del acudiente</td><td>Texto</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>I</td><td>Correo</td><td>Texto</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>J</td><td>Teléfono</td><td>Texto</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>K</td><td>Sede</td><td>Lista</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>L</td><td>Nombre del aspirante</td><td>Texto</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>M</td><td>Edad del aspirante</td><td>Número</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>N</td><td>Estado</td><td>Lista</td><td><span class="badge badge-manual">✍️ Administradora</span></td></tr>
+          <tr><td>O</td><td>Prioridad</td><td>Lista</td><td><span class="badge badge-auto">🤖 Script</span> <span class="badge badge-manual">✍️ Administradora</span></td></tr>
+          <tr><td>P</td><td>Responsable</td><td>Texto</td><td><span class="badge badge-auto2">🔄 Seguimientos</span></td></tr>
+          <tr><td>Q</td><td>Fecha del último contacto</td><td>Fecha</td><td><span class="badge badge-auto2">🔄 Seguimientos</span></td></tr>
+          <tr><td>R</td><td>Próximo seguimiento</td><td>Fecha</td><td><span class="badge badge-auto2">🔄 Seguimientos</span></td></tr>
+          <tr><td>S</td><td>Medio de contacto</td><td>Lista</td><td><span class="badge badge-auto2">🔄 Seguimientos</span></td></tr>
+          <tr><td>T</td><td>Resultado del contacto</td><td>Lista</td><td><span class="badge badge-auto2">🔄 Seguimientos</span></td></tr>
+          <tr><td>U</td><td>Asistió a la visita</td><td>Lista</td><td><span class="badge badge-manual">✍️ Administradora</span></td></tr>
+          <tr><td>V</td><td>Resultado final</td><td>Lista</td><td><span class="badge badge-manual">✍️ Administradora</span></td></tr>
+          <tr><td>W</td><td>Fecha de matrícula</td><td>Fecha</td><td><span class="badge badge-manual">✍️ Administradora</span></td></tr>
+          <tr><td>X</td><td>Observaciones</td><td>Texto</td><td><span class="badge badge-manual">✍️ Administradora</span></td></tr>
+          <tr><td>Y</td><td>ID del evento Calendar</td><td>Texto</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>Z</td><td>ID del correo</td><td>Texto</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+          <tr><td>AA</td><td>Fecha de última actualización</td><td>Fecha y hora</td><td><span class="badge badge-auto">🤖 Script</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Gimnasio Grandes Maravillas</strong>
+  <p>Sede Normandía: Calle 55 #73A-20 · Sede Modelia: Calle 23B BIS #80B-36</p>
+  <p>📞 316 335 85 90 · grandesmaravillas.edu.co</p>
+  <p style="margin-top:12px; font-size:11px; opacity:0.6;">Manual CRM — Agenda de Visitas · Versión 1.0 · 2026</p>
+</div>
+
+</body>
+</html>
